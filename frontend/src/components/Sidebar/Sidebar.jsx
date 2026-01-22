@@ -62,7 +62,7 @@ export default function Sidebar({ onCreateNote }) {
       <div className="p-4 border-b border-gray-200">
         <div className="flex items-center gap-2 mb-4">
           <BookOpen className="w-6 h-6 text-blue-600" />
-          <span className="font-bold text-lg">My Notes</span>
+          <span className="font-bold text-lg">Tulaks Wiki</span>
         </div>
 
         {/* Search */}

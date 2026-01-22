@@ -1,6 +1,6 @@
 #!/bin/bash
 
-echo "🚀 Setting up My Notes Application..."
+echo "🚀 Setting up Tulaks Wiki..."
 echo ""
 
 # Check if Docker is installed
@@ -55,7 +55,7 @@ docker exec notes-backend npm run migrate
 echo ""
 echo "✅ Setup complete!"
 echo ""
-echo "🎉 Your notes application is running!"
+echo "🎉 Tulaks Wiki is running!"
 echo ""
 echo "📝 Access the app at: http://localhost"
 echo "🔌 Backend API at: http://localhost:5000"
@@ -63,7 +63,7 @@ echo ""
 echo "Next steps:"
 echo "1. Open http://localhost in your browser"
 echo "2. Create an account"
-echo "3. Start taking notes!"
+echo "3. Start building your wiki!"
 echo ""
 echo "To stop the application:"
 echo "  docker-compose down"

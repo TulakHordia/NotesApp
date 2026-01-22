@@ -1,8 +1,8 @@
-# My Notes - Project Overview
+# Tulaks Wiki - Project Overview
 
 ## What You've Built
 
-A complete, production-ready, self-hosted note-taking application similar to OneNote. This is a full-stack web application that you can run on your home network or server.
+A complete, production-ready, self-hosted wiki and knowledge base application similar to OneNote/Notion, with an integrated PowerShell module for scripts and utilities. This is a full-stack web application that you can run on your home network or server to serve as your personal wiki, knowledge base, and development tools repository.
 
 ## Key Features
 
@@ -14,6 +14,7 @@ A complete, production-ready, self-hosted note-taking application similar to One
 - **Favorites & Archive**: Mark important notes and archive old ones
 - **Auto-save**: Changes save automatically as you type
 - **Responsive Design**: Works on desktop, tablet, and mobile
+- **PowerShell Module**: Integrated module for managing scripts and utilities
 
 ### Technical Features
 - **Modern Stack**: React, Node.js, PostgreSQL
@@ -60,7 +61,7 @@ A complete, production-ready, self-hosted note-taking application similar to One
 ## File Structure
 
 ```
-my-notes-app/
+TulaksWiki/
 ├── backend/                 # Node.js/Express API
 │   ├── src/
 │   │   ├── db/             # Database config & migrations
@@ -79,6 +80,15 @@ my-notes-app/
 │   │   └── App.jsx        # Main app component
 │   ├── package.json       # Dependencies
 │   └── Dockerfile         # Frontend container
+│
+├── PowerShellModule/      # PowerShell utilities
+│   └── TulaksWiki/       # Module files
+│       ├── TulaksWiki.psd1   # Module manifest
+│       ├── TulaksWiki.psm1   # Module loader
+│       ├── Public/           # Public functions
+│       ├── Private/          # Private functions
+│       ├── Scripts/          # Standalone scripts
+│       └── Docs/             # Script documentation
 │
 ├── docker-compose.yml     # Orchestration config
 ├── README.md              # Full documentation
@@ -176,8 +186,9 @@ cd backend && npm start
 ### Easy Customizations
 1. **Colors**: Edit `frontend/tailwind.config.js`
 2. **Logo**: Replace icon in sidebar
-3. **App name**: Update in multiple files (search for "My Notes")
+3. **App name**: Already branded as "Tulaks Wiki"
 4. **Editor toolbar**: Modify `MenuBar.jsx`
+5. **PowerShell functions**: Add scripts to `PowerShellModule/TulaksWiki/Public/`
 
 ### Medium Difficulty
 1. **Dark mode**: Add theme toggle and CSS
@@ -191,6 +202,8 @@ cd backend && npm start
 3. **Mobile apps**: Build with React Native
 4. **End-to-end encryption**: Client-side encryption
 5. **Version history**: Track note changes over time
+6. **PowerShell script UI**: Build UI for managing and executing PowerShell scripts
+7. **Script execution tracking**: Store PowerShell script run history in database
 
 ## Performance Considerations
 
@@ -341,6 +354,34 @@ This is your personal project, but you can:
 - Contribute to TipTap, React, etc.
 - Blog about your experience
 
+## PowerShell Module
+
+The integrated PowerShell module (`TulaksWiki`) provides a framework for organizing your PowerShell scripts and utilities:
+
+### Structure
+- **Public/**: Exported functions available when module is imported
+- **Private/**: Helper functions used internally
+- **Scripts/**: Standalone scripts for various tasks
+- **Docs/**: Documentation for your scripts
+
+### Usage
+```powershell
+# Import the module
+Import-Module ".\PowerShellModule\TulaksWiki"
+
+# Get module information
+Get-WikiInfo
+
+# List available functions
+Get-Command -Module TulaksWiki
+```
+
+### Adding New Functions
+1. Create `.ps1` files in `Public/` directory
+2. Use PowerShell comment-based help
+3. Module automatically exports all public functions
+4. Organize related utilities together
+
 ---
 
-**Congratulations!** You now have a fully functional, self-hosted note-taking application. Enjoy your private, customizable alternative to commercial services!
+**Congratulations!** You now have a fully functional, self-hosted wiki and knowledge base with integrated PowerShell tools. Enjoy your private, customizable alternative to commercial services!

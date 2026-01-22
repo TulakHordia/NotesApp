@@ -1,6 +1,6 @@
-# My Notes - Self-Hosted Note-Taking Application
+# Tulaks Wiki - Personal Knowledge Base & Tools Repository
 
-A modern, feature-rich note-taking application built with React, Node.js, Express, and PostgreSQL. Similar to OneNote but self-hosted on your own infrastructure.
+A modern, feature-rich wiki and knowledge base application built with React, Node.js, Express, and PostgreSQL. Includes a PowerShell module for scripts and utilities. Similar to OneNote/Notion but self-hosted on your own infrastructure with integrated development tools.
 
 ## Features
 
@@ -21,6 +21,7 @@ A modern, feature-rich note-taking application built with React, Node.js, Expres
 - **Authentication**: Secure user registration and login
 - **Auto-save**: Notes automatically save as you type
 - **Responsive Design**: Works on desktop and mobile
+- **PowerShell Module**: Integrated PowerShell module for scripts and utilities
 
 ## Tech Stack
 
@@ -67,7 +68,7 @@ A modern, feature-rich note-taking application built with React, Node.js, Expres
 
 4. **Access the application**:
    - Open your browser to `http://localhost`
-   - Create an account and start taking notes!
+   - Create an account and start building your wiki!
 
 5. **Stop the application**:
    ```bash
@@ -257,17 +258,29 @@ frontend/
 ### Search
 - `GET /api/search?q=query` - Search notes
 
+## PowerShell Module
+
+Tulaks Wiki includes a PowerShell module for managing scripts and utilities. See `PowerShellModule/TulaksWiki/README.md` for installation and usage instructions.
+
+### Quick Install
+```powershell
+Import-Module ".\PowerShellModule\TulaksWiki"
+Get-WikiInfo
+```
+
 ## Future Enhancements
 
 - [ ] File attachments upload
 - [ ] Image paste/upload in editor
 - [ ] Real-time collaboration
 - [ ] Mobile apps (React Native)
-- [ ] Dark mode
+- [ ] Dark mode (UI framework ready)
 - [ ] Export to PDF/Markdown
 - [ ] Version history
 - [ ] Shared notebooks
 - [ ] End-to-end encryption
+- [ ] PowerShell script management UI
+- [ ] Script execution and results tracking
 
 ## Troubleshooting
 

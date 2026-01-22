@@ -133,7 +133,7 @@ export default function Sidebar({ onCreateNote }) {
         <div className="flex items-center gap-2 mb-4">
           <BookOpen className={`w-6 h-6 ${isDark ? 'text-blue-400' : 'text-blue-600'}`} />
           <span className={`font-bold text-lg ${isDark ? 'text-white' : 'text-gray-900'}`}>
-            My Notes
+            Tulaks Wiki
           </span>
           <button
             onClick={toggleTheme}
