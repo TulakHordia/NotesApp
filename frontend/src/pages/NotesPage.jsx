@@ -7,6 +7,7 @@ import { notesApi } from '../api/notes';
 import Sidebar from '../components/Sidebar/SidebarNew';
 import NotesList from '../components/Notes/NotesList';
 import NoteEditor from '../components/Notes/NoteEditor';
+import PowerShellWikiPage from './PowerShellWikiPage';
 import { Menu, X } from 'lucide-react';
 
 export default function NotesPage() {
@@ -106,6 +107,7 @@ export default function NotesPage() {
             <Route path="/" element={<NotesList notes={notes} />} />
             <Route path="/note/:id" element={<NoteEditor />} />
             <Route path="/notebook/:notebookId" element={<NotesList notes={notes} />} />
+            <Route path="/powershell" element={<PowerShellWikiPage />} />
           </Routes>
         </div>
       </div>

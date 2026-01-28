@@ -24,3 +24,13 @@ export const authApi = {
   login: (data) => api.post('/auth/login', data),
   getMe: () => api.get('/auth/me'),
 };
+
+export const powershellApi = {
+  // Scripts
+  getScripts: (params) => api.get('/powershell', { params }),
+  getScript: (id) => api.get(`/powershell/${id}`),
+  createScript: (data) => api.post('/powershell', data),
+  updateScript: (id, data) => api.put(`/powershell/${id}`, data),
+  deleteScript: (id) => api.delete(`/powershell/${id}`),
+  getCategories: () => api.get('/powershell/meta/categories'),
+};

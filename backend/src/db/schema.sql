@@ -63,6 +63,20 @@ CREATE TABLE IF NOT EXISTS attachments (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- PowerShell scripts table (for PowerShell Wiki feature)
+CREATE TABLE IF NOT EXISTS powershell_scripts (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    code TEXT NOT NULL,
+    category VARCHAR(100),
+    tags TEXT[],
+    is_favorite BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Create indexes for better performance
 CREATE INDEX IF NOT EXISTS idx_notes_user_id ON notes(user_id);
 CREATE INDEX IF NOT EXISTS idx_notes_notebook_id ON notes(notebook_id);
@@ -73,6 +87,12 @@ CREATE INDEX IF NOT EXISTS idx_attachments_note_id ON attachments(note_id);
 
 -- Full-text search index for notes
 CREATE INDEX IF NOT EXISTS idx_notes_search ON notes USING gin(to_tsvector('english', title || ' ' || COALESCE(content_plain, '')));
+
+-- Indexes for PowerShell scripts
+CREATE INDEX IF NOT EXISTS idx_powershell_scripts_user_id ON powershell_scripts(user_id);
+CREATE INDEX IF NOT EXISTS idx_powershell_scripts_category ON powershell_scripts(category);
+CREATE INDEX IF NOT EXISTS idx_powershell_scripts_updated_at ON powershell_scripts(updated_at DESC);
+CREATE INDEX IF NOT EXISTS idx_powershell_scripts_search ON powershell_scripts USING gin(to_tsvector('english', title || ' ' || COALESCE(description, '') || ' ' || code));
 
 -- Function to update updated_at timestamp
 CREATE OR REPLACE FUNCTION update_updated_at_column()
@@ -91,4 +111,7 @@ CREATE TRIGGER update_notebooks_updated_at BEFORE UPDATE ON notebooks
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 CREATE TRIGGER update_notes_updated_at BEFORE UPDATE ON notes
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_powershell_scripts_updated_at BEFORE UPDATE ON powershell_scripts
     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();

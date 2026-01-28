@@ -9,6 +9,7 @@ import authRoutes from './src/routes/auth.js';
 import notebookRoutes from './src/routes/notebooks.js';
 import noteRoutes from './src/routes/notes.js';
 import searchRoutes from './src/routes/search.js';
+import powershellRoutes from './src/routes/powershell.js';
 
 // Load environment variables
 dotenv.config();
@@ -32,6 +33,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/notebooks', notebookRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/search', searchRoutes);
+app.use('/api/powershell', powershellRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
